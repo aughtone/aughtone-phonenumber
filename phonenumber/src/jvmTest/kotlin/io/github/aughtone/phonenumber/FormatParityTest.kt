@@ -24,7 +24,7 @@ import kotlin.test.fail
 /**
  * Formatting-parity harness for AOPH-7 / #14. For every region the reference supports it takes the
  * reference's own example number, and compares this port's `format(...)` in each
- * [PhoneNumberUtil.PhoneNumberFormat] against the 9.0.39 reference. The same E.164 is parsed by both
+ * [PhoneNumberUtil.PhoneNumberFormat] against the 9.0.45 reference. The same E.164 is parsed by both
  * libraries first, so a mismatch is purely a formatting difference, not a parse one.
  *
  * Faithful by construction: the expected value is whatever upstream produces for a real, valid number

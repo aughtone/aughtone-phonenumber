@@ -30,4 +30,4 @@ package io.github.aughtone.phonenumber
  * This file is original to this repository (not derived from Google's work), so
  * it carries only the Aught One copyright and no modification notice.
  */
-public const val METADATA_VERSION: String = "9.0.39"
+public const val METADATA_VERSION: String = "9.0.45"

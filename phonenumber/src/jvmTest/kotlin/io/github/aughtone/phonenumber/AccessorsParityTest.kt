@@ -25,7 +25,7 @@ import kotlin.test.fail
 
 /**
  * Accessor/helper-parity harness for AOPH-7 / #19. Compares this port's public accessors and helpers
- * to the 9.0.39 reference across every supported region, calling code and example number. Faithful by
+ * to the 9.0.45 reference across every supported region, calling code and example number. Faithful by
  * construction. JVM-only.
  */
 class AccessorsParityTest {

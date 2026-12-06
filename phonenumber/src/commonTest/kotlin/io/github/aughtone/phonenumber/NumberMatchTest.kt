@@ -20,7 +20,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * #17 isNumberMatch, cross-target with deterministic expected values confirmed against the 9.0.39
+ * #17 isNumberMatch, cross-target with deterministic expected values confirmed against the 9.0.45
  * reference (see `NumberMatchParityTest`). Runs the matcher on every target for byte-stable behaviour.
  */
 class NumberMatchTest {

@@ -9,7 +9,14 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-val hasWatchosSimulator = try {
+// xcrun is macOS-only. Probing it on a Linux/Windows host breaks configuration:
+// providers.exec is a configuration-cache value source whose failure is reported
+// by the cache machinery, outside the reach of the try/catch below. Only probe on
+// a macOS host; elsewhere there is no watchOS simulator, so the answer is false.
+val isMacOsHost = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
+val hasWatchosSimulator = if (!isMacOsHost) {
+    false
+} else try {
     val output = providers.exec {
         commandLine("xcrun", "simctl", "list", "runtimes", "watchos", "--json")
     }.standardOutput.asText.get()
@@ -17,6 +24,18 @@ val hasWatchosSimulator = try {
 } catch (e: Exception) {
     false
 }
+
+// Ships this library's agent skill in every sources jar, where a consumer's tooling reads it. The skill is
+// written at src/commonMain/skills/<name>/, a directory beside the source that no sources jar picks up by
+// itself, and lands at commonMain/skills/<name>/ in each: the root and every per-target jar.
+tasks.withType<Zip>()
+    .matching { it.name == "sourcesJar" || it.name.endsWith("SourcesJar") }
+    .configureEach {
+        from("src/commonMain/skills") {
+            include("*/SKILL.md", "*/references/**", "*/assets/**")
+            into("commonMain/skills")
+        }
+    }
 
 group = libs.versions.group.get()
 version = libs.versions.versionName.get()
@@ -29,7 +48,11 @@ kotlin {
 
     android {
         namespace = libs.versions.namespace.get()
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
     }
 
     // See: https://kotlinlang.org/docs/js-project-setup.html
