@@ -5,9 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `0.0.x` line is the pre-1.0 (alpha) series; the public API may change before `1.0`.
 
-## [Unreleased]
+## [0.0.5] - 2026-12-06
 
 Refreshes the embedded libphonenumber metadata **9.0.39 → 9.0.45**. No E.164 this port already produces changes — the byte-stability corpus is unchanged except one upstream example-number swap — so existing E.164 tokens are stable. The one consumer-visible shift is validity tracking upstream's real-world renumbering: numbers that upstream has retired now report `isValid = false` even though they still format to the same E.164.
+
+### Added
+- Ships a dependency **Agent Skill** inside the sources jar (`commonMain/skills/io-github-aughtone-phonenumber/`) so a depending project's agent reads accurate, version-pinned guidance: the parse/validate/format surface, the default-mode-versus-`libphonenumberCompat` behaviour, and the Swift (`AOPhoneNumberKit`) calling notes. Informational only — it tells agents how to use the library and runs nothing.
 
 ### Changed
 - Embedded metadata refreshed **9.0.39 → 9.0.45** (validity, length and format data updated across 56 regions); verified that no E.164 already produced changes. `isValid` now reflects 9.0.45 — notably Zimbabwe dropped its legacy 7-digit Harare fixed-line form, so a number such as `1312345` (ZW) is no longer valid, though it still formats to `+2631312345`.
