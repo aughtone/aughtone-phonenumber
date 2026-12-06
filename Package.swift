@@ -18,7 +18,7 @@ let package = Package(
         .binaryTarget(
             name: "AOPhoneNumberKit",
             url: "https://github.com/aughtone/aughtone-phonenumber/releases/download/v0.0.5/AOPhoneNumberKit.xcframework.zip",
-            checksum: "c39a99bb7db9a23f52cd5331d1bd9c38f6cd28b25e787d9465d93345fb4ddbe6"
+            checksum: "ffdbc76af091f1f30e58916b5a4a4c95f5014d3c0dc0db5e21cd8e3bb9bbe0b2"
         )
     ]
 )
