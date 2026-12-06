@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `0.0.x` line is the pre-1.0 (alpha) series; the public API may change before `1.0`.
 
+## [Unreleased]
+
+Refreshes the embedded libphonenumber metadata **9.0.39 → 9.0.44**. No E.164 this port already produces changes — the byte-stability corpus is unchanged except one upstream example-number swap — so existing E.164 tokens are stable. The one consumer-visible shift is validity tracking upstream's real-world renumbering: numbers that upstream has retired now report `isValid = false` even though they still format to the same E.164.
+
+### Changed
+- Embedded metadata refreshed **9.0.39 → 9.0.44** (validity, length and format data updated across 51 regions); verified that no E.164 already produced changes. `isValid` now reflects 9.0.44 — notably Zimbabwe dropped its legacy 7-digit Harare fixed-line form, so a number such as `1312345` (ZW) is no longer valid, though it still formats to `+2631312345`.
+- Build toolchain moved to Kotlin **2.5.0**, Android Gradle Plugin **9.5.3** and Gradle **9.9.3**, and Android modules now compile against API **37.2** (new `android-compileSdkMinor` catalog key and the `compileSdk { version = release(...) { minorApiLevel = ... } }` DSL). No source or public-API change; every target still compiles and the full test suite passes.
+
 ## [0.0.4] - 2026-09-21
 
 Hardens `parse` against alphabetic and marker input, aligns the extension model with RFC 3966, and trims the target set. In the default mode a vanity number is refused rather than keypad-folded, a stray word or unknown extension marker is never folded into the number, and an extension is separated from a post-dial string. With `libphonenumberCompat = true` the covered surface stays byte-identical to libphonenumber 9.0.39, and `formatToE164()` is unchanged for every number that already parsed — so existing E.164 tokens are stable. Review **Removed** (dropped native targets) and **Upgrading from 0.0.3** before adopting.

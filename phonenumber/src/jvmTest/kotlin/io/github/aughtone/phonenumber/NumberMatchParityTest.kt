@@ -22,7 +22,7 @@ import kotlin.test.fail
 
 /**
  * isNumberMatch-parity harness for AOPH-7 / #17. Compares this port's `isNumberMatch` (all three
- * overloads) to the 9.0.39 reference. String pairs are parsed by each library itself, so a mismatch
+ * overloads) to the 9.0.44 reference. String pairs are parsed by each library itself, so a mismatch
  * is purely an `isNumberMatch` difference; the direct-construction cases cover the italian-leading-zero
  * and ignored-field scenarios from upstream's own tests. Faithful by construction. JVM-only.
  */

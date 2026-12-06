@@ -9,7 +9,14 @@ plugins {
     alias(libs.plugins.vanniktech.mavenPublish)
 }
 
-val hasWatchosSimulator = try {
+// xcrun is macOS-only. Probing it on a Linux/Windows host breaks configuration:
+// providers.exec is a configuration-cache value source whose failure is reported
+// by the cache machinery, outside the reach of the try/catch below. Only probe on
+// a macOS host; elsewhere there is no watchOS simulator, so the answer is false.
+val isMacOsHost = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
+val hasWatchosSimulator = if (!isMacOsHost) {
+    false
+} else try {
     val output = providers.exec {
         commandLine("xcrun", "simctl", "list", "runtimes", "watchos", "--json")
     }.standardOutput.asText.get()
@@ -29,7 +36,11 @@ kotlin {
 
     android {
         namespace = libs.versions.namespace.get()
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
     }
 
     // See: https://kotlinlang.org/docs/js-project-setup.html

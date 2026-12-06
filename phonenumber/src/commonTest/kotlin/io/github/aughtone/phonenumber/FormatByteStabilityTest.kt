@@ -23,7 +23,7 @@ import kotlin.test.assertEquals
  * Cross-target byte-stability of `format()`. The JVM `FormatParityTest` checks agreement with the
  * reference, but only on the JVM; this pins the NATIONAL / INTERNATIONAL / RFC3966 / E164 output on
  * every target (jvm, wasmJs, native, …) so the deterministic [PhonePattern] engine keeps producing
- * identical formatted strings everywhere. Expected values confirmed against libphonenumber 9.0.39.
+ * identical formatted strings everywhere. Expected values confirmed against libphonenumber 9.0.44.
  */
 class FormatByteStabilityTest {
 

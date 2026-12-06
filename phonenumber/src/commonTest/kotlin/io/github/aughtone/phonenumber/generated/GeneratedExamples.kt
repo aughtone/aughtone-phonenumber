@@ -231,7 +231,7 @@ internal val METADATA_EXAMPLES: List<MetadataExample> = listOf(
     MetadataExample("YE", 967, "1234567"),
     MetadataExample("ZA", 27, "101234567"),
     MetadataExample("ZM", 260, "211234567"),
-    MetadataExample("ZW", 263, "1312345"),
+    MetadataExample("ZW", 263, "202012345"),
     MetadataExample("001", 870, "301234567"),
     MetadataExample("001", 881, "612345678"),
     MetadataExample("001", 882, "3421234"),
