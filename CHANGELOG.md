@@ -7,10 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Refreshes the embedded libphonenumber metadata **9.0.39 → 9.0.44**. No E.164 this port already produces changes — the byte-stability corpus is unchanged except one upstream example-number swap — so existing E.164 tokens are stable. The one consumer-visible shift is validity tracking upstream's real-world renumbering: numbers that upstream has retired now report `isValid = false` even though they still format to the same E.164.
+Refreshes the embedded libphonenumber metadata **9.0.39 → 9.0.45**. No E.164 this port already produces changes — the byte-stability corpus is unchanged except one upstream example-number swap — so existing E.164 tokens are stable. The one consumer-visible shift is validity tracking upstream's real-world renumbering: numbers that upstream has retired now report `isValid = false` even though they still format to the same E.164.
 
 ### Changed
-- Embedded metadata refreshed **9.0.39 → 9.0.44** (validity, length and format data updated across 51 regions); verified that no E.164 already produced changes. `isValid` now reflects 9.0.44 — notably Zimbabwe dropped its legacy 7-digit Harare fixed-line form, so a number such as `1312345` (ZW) is no longer valid, though it still formats to `+2631312345`.
+- Embedded metadata refreshed **9.0.39 → 9.0.45** (validity, length and format data updated across 56 regions); verified that no E.164 already produced changes. `isValid` now reflects 9.0.45 — notably Zimbabwe dropped its legacy 7-digit Harare fixed-line form, so a number such as `1312345` (ZW) is no longer valid, though it still formats to `+2631312345`.
 - Build toolchain moved to Kotlin **2.5.0**, Android Gradle Plugin **9.5.3** and Gradle **9.9.3**, and Android modules now compile against API **37.2** (new `android-compileSdkMinor` catalog key and the `compileSdk { version = release(...) { minorApiLevel = ... } }` DSL). No source or public-API change; every target still compiles and the full test suite passes.
 
 ## [0.0.4] - 2026-09-21

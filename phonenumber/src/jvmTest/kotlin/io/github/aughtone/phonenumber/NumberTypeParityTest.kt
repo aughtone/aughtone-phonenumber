@@ -27,7 +27,7 @@ import kotlin.test.fail
  * for every region (and non-geographical entity), and compares this port's [PhoneNumberUtil.getNumberType],
  * [PhoneNumberUtil.isValidNumber], [PhoneNumberUtil.isValidNumberForRegion],
  * [PhoneNumberUtil.getSupportedTypesForRegion] and [PhoneNumberUtil.getSupportedTypesForNonGeoEntity]
- * against the 9.0.44 reference. Faithful by construction (real numbers, upstream's own expectations).
+ * against the 9.0.45 reference. Faithful by construction (real numbers, upstream's own expectations).
  * JVM-only.
  */
 class NumberTypeParityTest {

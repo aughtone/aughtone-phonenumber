@@ -22,6 +22,6 @@ class MetadataTest {
     @Test
     fun epochIsPinned() {
         // Guards the pinned metadata version against an accidental change.
-        assertEquals("9.0.44", METADATA_VERSION)
+        assertEquals("9.0.45", METADATA_VERSION)
     }
 }

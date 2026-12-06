@@ -30,7 +30,7 @@ This port embeds a **pinned** slice of libphonenumber metadata. Within a release
 
 The pin is a **change detector**, not a permanent freeze. libphonenumber ships metadata updates regularly, and we want the new regions and ranges. So each upstream release is adopted deliberately: we refresh the embedded metadata and re-run the full corpus, checking that **no E.164 we already produce changes**. New regions and wider ranges (input we did not accept before) come in freely; a change to an *existing* output is the one thing the refresh guards against, and is handled as a called-out, breaking change rather than shipped silently.
 
-- Embedded metadata version: **9.0.44**
+- Embedded metadata version: **9.0.45**
 - A refresh that changes no existing output is a normal version bump; one that would change existing output is flagged in the release notes so consumers who derive stable tokens can decide when to adopt it.
 - The version is readable at runtime (see Usage) so consumers can record which metadata produced a given value.
 
@@ -145,7 +145,7 @@ PhoneNumberUtil.getNumberType(number)  // FIXED_LINE_OR_MOBILE
 PhoneNumberUtil.isValidNumber(number)  // true
 
 // The embedded metadata version that produced this output.
-println(PhoneNumberUtil.metadataVersion) // 9.0.44
+println(PhoneNumberUtil.metadataVersion) // 9.0.45
 
 // The Unicode version of the frozen decimal-digit table (see Compatibility below).
 println(PhoneNumberUtil.digitUnicodeVersion) // 17.0.0

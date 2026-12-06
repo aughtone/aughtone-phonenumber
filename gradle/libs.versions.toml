@@ -9,7 +9,7 @@ versionName = "0.0.4"
 # bump that would change existing output is a called-out breaking change. Exposed
 # at runtime via PhoneNumberUtil.metadataVersion. Keep in sync with
 # METADATA_VERSION in phonenumber's Metadata.kt (and the test dep below).
-libphonenumberMetadata = "9.0.44"
+libphonenumberMetadata = "9.0.45"
 
 android-minSdk = "24"
 android-compileSdk = "37"
@@ -17,10 +17,10 @@ android-compileSdkMinor = "2"
 
 agp = "9.5.3"
 kotlin = "2.5.0"
-kotlinx-serialization = "1.11.0"
+kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 vanniktech = "0.37.0"
-kotlinBrowser = "2026.9.2"
+kotlinBrowser = "2026.12.0"
 
 [libraries]
 kotlin-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlinBrowser" }

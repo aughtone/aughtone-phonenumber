@@ -20,7 +20,7 @@ import kotlin.test.assertEquals
 
 /**
  * #18 parseAndKeepRawInput, cross-target with deterministic expected values confirmed against the
- * 9.0.44 reference (see `RawInputParityTest`). The recorded fields never change the E.164 form.
+ * 9.0.45 reference (see `RawInputParityTest`). The recorded fields never change the E.164 form.
  */
 class RawInputTest {
 
